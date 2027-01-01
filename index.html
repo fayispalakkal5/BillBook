@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BillBook — Invoice Generator by Fayis P</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="brand">🧾 BillBook</div>
+  <div class="top-actions">
+    <button id="newBillBtn">+ New Bill</button>
+    <button id="printBtn" class="primary">🖨️ Print / PDF</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="panel editor no-print">
+    <h2>Bill details</h2>
+    <label>Shop / Business name<input id="shopName" value="My Store"></label>
+    <div class="row">
+      <label>Customer name<input id="customer" placeholder="e.g. Ravi Kumar"></label>
+      <label>Date<input id="billDate" type="date"></label>
+    </div>
+    <div class="row">
+      <label>GST %<input id="gstRate" type="number" min="0" max="100" step="0.5" value="18"></label>
+      <label>Discount ₹<input id="discount" type="number" min="0" step="1" value="0"></label>
+    </div>
+    <h3>Items</h3>
+    <div id="itemRows"></div>
+    <button id="addItemBtn" class="add-item">+ Add item</button>
+    <button id="saveBtn" class="primary save">Save Bill</button>
+    <h3 class="saved-title">Saved bills</h3>
+    <ul id="savedList"></ul>
+  </section>
+  <section class="panel invoice" id="invoice">
+    <div class="inv-head">
+      <div><h1 id="invShop">My Store</h1><p>Tax Invoice</p></div>
+      <div class="inv-meta"><p>Bill No: <strong id="invNo">—</strong></p><p>Date: <strong id="invDate">—</strong></p></div>
+    </div>
+    <p class="billed">Billed to: <strong id="invCustomer">Walk-in customer</strong></p>
+    <table>
+      <thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+      <tbody id="invItems"></tbody>
+    </table>
+    <div class="totals">
+      <div><span>Subtotal</span><strong id="tSub">₹0.00</strong></div>
+      <div><span id="tGstLabel">GST (18%)</span><strong id="tGst">₹0.00</strong></div>
+      <div><span>Discount</span><strong id="tDisc">− ₹0.00</strong></div>
+      <div class="grand"><span>Grand Total</span><strong id="tGrand">₹0.00</strong></div>
+    </div>
+    <p class="thanks">Thank you for your business!</p>
+  </section>
+</main>
+<footer class="no-print">Built by Fayis P · Bills are saved in your browser (localStorage).</footer>
+<script src="script.js"></script>
+</body>
+</html>
